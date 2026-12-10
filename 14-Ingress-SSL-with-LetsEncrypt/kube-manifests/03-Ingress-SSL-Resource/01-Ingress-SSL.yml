@@ -3,9 +3,10 @@ kind: Ingress
 metadata:
   name: ingress-ssl
   annotations:
-    kubernetes.io/ingress.class: "nginx"
+    #kubernetes.io/ingress.class: "nginx"
     cert-manager.io/cluster-issuer: letsencrypt    
 spec:
+  ingressClassName: nginx
   rules:
     - host: sapp1.kubeoncloud.com
       http:
@@ -34,5 +35,3 @@ spec:
   - hosts:
     - sapp2.kubeoncloud.com
     secretName: sapp2-kubeoncloud-secret           
-
-          
